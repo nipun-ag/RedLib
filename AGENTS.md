@@ -2,6 +2,13 @@
 
 **Last verified:** 2026-08-02 — tech stack, file structure, and conventions checked against actual code.
 
+## Hosting status (2026-11-28)
+There is no backend server. Hosting went Hetzner, then OVHcloud, now retired;
+Hetzner is planned again. The frontend is still on Vercel, but
+`api-redlib.bynipun.com` is down (HTTP 522). Server details below describe the
+intended setup, not a running one. A push to `main` triggers an SSH deploy that
+has no server to reach.
+
 ## What This Is
 RedLib is a production-grade RAG tool for AI safety practitioners and
 red teamers searching a curated corpus of real adversarial jailbreak
