@@ -1,8 +1,14 @@
 #!/bin/sh
 # Saves the Doppler service token you paste (nothing is shown) and starts RedLib.  sudo redlib-token
 set -eu
-printf 'Paste the Doppler service token, then press Enter: '
-stty -echo; read -r token; stty echo; echo
+# Typed at the prompt (hidden), or piped straight from the doppler tool on another computer.
+if [ -t 0 ]; then
+  printf 'Paste the Doppler service token, then press Enter: '
+  stty -echo; read -r token || true; stty echo; echo
+else
+  read -r token || true
+fi
+token=$(printf '%s' "${token:-}" | tr -cd 'A-Za-z0-9._-')
 case "$token" in dp.st.*) ;; *) echo 'That is not a service token (it starts with dp.st.). Nothing changed.'; exit 1 ;; esac
 install -d -m 700 /etc/redlib
 (umask 077; printf 'DOPPLER_TOKEN=%s\n' "$token" > /etc/redlib/doppler.env)
