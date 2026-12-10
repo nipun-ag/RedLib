@@ -1,0 +1,24 @@
+[Unit]
+Description=RedLib API
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/redlib/doppler.env
+
+[Service]
+User=redlib
+WorkingDirectory=/home/nipun/apps/redlib
+# DOPPLER_TOKEN, readable by root only; the other secrets come from Doppler at start.
+EnvironmentFile=/etc/redlib/doppler.env
+Environment=HOME=/var/lib/redlib FASTEMBED_CACHE_PATH=/var/lib/redlib/fastembed TIKTOKEN_CACHE_DIR=/var/lib/redlib/tiktoken
+ExecStart=/usr/bin/doppler run --no-fallback -- /home/nipun/apps/redlib/venv/bin/uvicorn api.app:app --host 127.0.0.1 --port 8001 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=10
+StateDirectory=redlib
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target
