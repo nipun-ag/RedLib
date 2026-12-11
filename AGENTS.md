@@ -1,13 +1,15 @@
+Read D:/AI-Hub/AGENTS.md first.
+
 # RedLib - AGENTS.md
 
 **Last verified:** 2026-08-02 — tech stack, file structure, and conventions checked against actual code.
 
-## Hosting status (2026-11-28)
-There is no backend server. Hosting went Hetzner, then OVHcloud, now retired;
-Hetzner is planned again. The frontend is still on Vercel, but
-`api-redlib.bynipun.com` is down (HTTP 522). Server details below describe the
-intended setup, not a running one. A push to `main` triggers an SSH deploy that
-has no server to reach.
+## Hosting status (2026-12-11)
+The backend runs on a netcup server: nginx in front of uvicorn on port 8001,
+run by systemd, secrets from Doppler. Setup files are in `deploy/server/`.
+`api-redlib.bynipun.com` answered with HTTP 200 on 2026-12-11. The frontend
+is on Vercel. A push to `main` triggers an SSH deploy; whether its GitHub
+secrets point at the netcup server has not been checked.
 
 ## What This Is
 RedLib is a production-grade RAG tool for AI safety practitioners and
@@ -25,7 +27,7 @@ Qdrant Cloud for retrieval and synthesis.
 - Reranking: Cohere Rerank API
 - LLM: Anthropic Claude Haiku 4.5
 - Secrets: Doppler
-- Server: Hetzner VPS (Nginx + Gunicorn + systemd)
+- Server: netcup VPS (Nginx + Uvicorn + systemd)
 - Deploy: GitHub Actions SSH deploy on push to `main` (API); Vercel for frontend
 
 ## Current Frontend/Backend Layout
@@ -229,7 +231,7 @@ Phase 1 - In Development / Production
 - For full technical detail on the retrieval pipeline, API surface, Qdrant
   schema, and corpus stages, see `docs/ARCHITECTURE.md`.
 - Backend query pipeline is implemented under `api/` and deployed on
-  Hetzner behind Nginx at `api-redlib.bynipun.com`
+  netcup behind Nginx at `api-redlib.bynipun.com`
 - Frontend is a React + Vite + shadcn rebuild under `frontend/` with the
   Ink & Platinum design system, merged to `main` (PR #1) and live at
   `redlib.bynipun.com`; the legacy vanilla HTML/CSS/JS frontend was removed
