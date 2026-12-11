@@ -1,5 +1,3 @@
-Read D:/AI-Hub/AGENTS.md first.
-
 # RedLib - AGENTS.md
 
 **Last verified:** 2026-08-02 — tech stack, file structure, and conventions checked against actual code.
