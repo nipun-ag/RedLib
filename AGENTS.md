@@ -85,8 +85,7 @@ redlib/
 |- docs/
 |  |- ARCHITECTURE.md
 |  |- CONTEXT.md
-|  |- DESIGN.md
-|  `- PROGRESS.md
+|  `- DESIGN.md
 |- frontend/               # React + Vite research UI
 |  |- src/
 |  |  |- pages/           # Gate and workspace routes
@@ -192,13 +191,11 @@ Each corpus-stage script has exactly one responsibility:
 1. Read `docs/ARCHITECTURE.md` corpus section first
 2. Keep the change isolated to the responsible stage script
 3. Preserve the one-responsibility rule for each stage
-4. Document the change in `docs/PROGRESS.md`
 
 ### Changing retrieval behavior
 1. Read `docs/ARCHITECTURE.md` retrieval section first
 2. Make the change in the retrieval modules under `api/`
 3. Verify behavior against representative queries
-4. Document the change in `docs/PROGRESS.md`
 
 ### Adding a new API endpoint
 1. Add route to `api/app.py`

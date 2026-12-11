@@ -74,8 +74,7 @@ redlib/
 |- docs/
 |  |- ARCHITECTURE.md         # This file
 |  |- CONTEXT.md              # Synthesis prompt rules and taxonomy philosophy
-|  |- DESIGN.md               # Design system and UI guidance
-|  `- PROGRESS.md             # Historical engineering log
+|  `- DESIGN.md               # Design system and UI guidance
 |- requirements.txt
 |- .env.example
 |- .gitignore

@@ -163,7 +163,7 @@ different target.
 - `corpus/discover_taxonomy.py`: derive candidate attack families from the normalized corpus
 - `corpus/classify_corpus.py`: apply the approved taxonomy across the corpus
 - `corpus/ingest.py`: embed the finalized classified corpus into Qdrant
-- `docs/`: architecture, context, design notes, and progress log
+- `docs/`: architecture, context, and design notes
 - `frontend/`: React research UI (Vite + shadcn)
 
 For contributor workflow and repo-specific guardrails, see
