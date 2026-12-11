@@ -1,0 +1,9 @@
+#!/bin/sh
+# Update RedLib to what is on GitHub's main branch and restart it. Runs as the user nipun.
+set -eu
+cd /home/nipun/apps/redlib
+git pull --ff-only origin main
+venv/bin/pip install --quiet -r requirements.txt
+sudo systemctl restart redlib
+sleep 30
+curl -sf http://127.0.0.1:8001/api/stats >/dev/null && echo "RedLib is running"

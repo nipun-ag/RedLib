@@ -8,8 +8,10 @@ Read D:/AI-Hub/AGENTS.md first.
 The backend runs on a netcup server: nginx in front of uvicorn on port 8001,
 run by systemd, secrets from Doppler. Setup files are in `deploy/server/`.
 `api-redlib.bynipun.com` answered with HTTP 200 on 2026-12-11. The frontend
-is on Vercel. A push to `main` triggers an SSH deploy; whether its GitHub
-secrets point at the netcup server has not been checked.
+is on Vercel. A push to `main` deploys the API: GitHub Actions logs in as
+`nipun` with the `gitcup-handshake` key, which can only run
+`/usr/local/bin/redlib-deploy` (copy in `deploy/server/`). The values are the
+repository secrets `VPS_HOST`, `VPS_USER` and `VPS_SSH_KEY`.
 
 ## What This Is
 RedLib is a production-grade RAG tool for AI safety practitioners and
